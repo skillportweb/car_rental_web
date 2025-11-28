@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
-import MobileMenu from "./MobileMenu";
-import BookingSidebar from "./BookingSidebar";
 import logo from "../../../public/assets/logo.png"
+import MobileMenu from "../../Pages/HeaderPages/MobileMenu.jsx";
+import BookingSidebar from '../../Pages/HeaderPages/BookingSidebar';
 
 function Navigation({ navItems }) {
   return (
