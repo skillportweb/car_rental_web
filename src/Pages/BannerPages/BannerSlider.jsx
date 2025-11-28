@@ -70,7 +70,7 @@ export default function BannerSlider() {
 
                     {index === current && (
                         <div className="absolute top-[18%] w-full z-20 animate-fade-in">
-                            <div className="container mx-auto px-4">
+                            <div className="container mx-auto px-8">
                                 <div className="max-w-[700px] text-white">
 
                                     <h2 className="text-xl sm:text-2xl md:text-4xl font-bold tracking-wide animate-slide-left">
