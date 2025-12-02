@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
-import logo from "../../../public/assets/logo.png"
+import logo from "../../../public/assets/logo.png";
 import MobileMenu from "../../Pages/HeaderPages/MobileMenu.jsx";
-import BookingSidebar from '../../Pages/HeaderPages/BookingSidebar';
+import BookingSidebar from "../../Pages/HeaderPages/BookingSidebar";
 
 function Navigation({ navItems }) {
   return (
@@ -15,10 +15,11 @@ function Navigation({ navItems }) {
         >
           {item.name}
           {item.dropdown && <ChevronDown size={18} />}
+
           <span
             className={`absolute -bottom-[2px] left-0 h-[2px] w-full transition ${item.active
-              ? "bg-yellow-500"
-              : "bg-yellow-500 scale-x-0 group-hover:scale-x-100"
+                ? "bg-yellow-500"
+                : "bg-yellow-500 scale-x-0 group-hover:scale-x-100"
               }`}
           ></span>
         </button>
@@ -27,18 +28,13 @@ function Navigation({ navItems }) {
   );
 }
 
-
 function Logo() {
   return (
-    <>
-      <div>
-        <img src={logo} alt="" />
-      </div>
-
-    </>
+    <div>
+      <img src={logo} alt="logo" />
+    </div>
   );
 }
-
 
 export default function Header() {
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -72,7 +68,7 @@ export default function Header() {
 
           <button
             className="lg:hidden flex flex-col gap-[6px]"
-            onClick={() => setMobileMenu(!mobileMenu)}
+            onClick={() => setMobileMenu(true)}
           >
             <span className="w-8 h-[3px] bg-yellow-500"></span>
             <span className="w-8 h-[3px] bg-yellow-500"></span>
@@ -80,8 +76,13 @@ export default function Header() {
           </button>
         </div>
 
-        <MobileMenu isOpen={mobileMenu} navItems={navItems} />
+        <MobileMenu
+          isOpen={mobileMenu}
+          navItems={navItems}
+          onClose={() => setMobileMenu(false)}
+        />
       </header>
+
 
       <BookingSidebar
         isOpen={sidebarOpen}

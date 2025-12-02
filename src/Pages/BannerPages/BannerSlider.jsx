@@ -8,7 +8,7 @@ import carImg3 from "../../../public/assets/car/car3.jpg";
 const slides = [
     {
         id: 1,
-        title: "YOUR BEST",
+        title: "YOUR BES",
         highlight: "CAR BOOKING",
         subtitle: "EXPERIENCE",
         image: carImg1,
@@ -56,9 +56,8 @@ export default function BannerSlider() {
             {slides.map((slide, index) => (
                 <div
                     key={slide.id}
-                    className={`absolute inset-0 h-[600px] transition-opacity duration-700 ease-in-out ${
-                        index === current ? "opacity-100 z-10" : "opacity-0 z-0"
-                    }`}
+                    className={`absolute inset-0 h-[600px] transition-opacity duration-700 ease-in-out ${index === current ? "opacity-100 z-10" : "opacity-0 z-0"
+                        }`}
                 >
                     <img
                         src={slide.image}
@@ -70,25 +69,24 @@ export default function BannerSlider() {
 
                     {index === current && (
                         <div className="absolute top-[18%] w-full z-20 animate-fade-in">
-                            <div className="container mx-auto px-8">
+                            <div className="container mx-auto px-8 md:px-[60px] lg:px-20">
                                 <div className="max-w-[700px] text-white">
 
-                                    <h2 className="text-xl sm:text-2xl md:text-4xl font-bold tracking-wide animate-slide-left">
+
+                                    <h2 className="text-xl sm:text-2xl md:text-4xl font-bold tracking-wide animate-slide-right-strong">
                                         {slide.title}
                                     </h2>
 
-                                    <h1 className="text-4xl sm:text-6xl md:text-8xl font-extrabold leading-tight mt-3 animate-slide-right">
-                                        <span>{slide.highlight.split(" ")[0]}</span>{" "}
-                                        <span className="text-yellow-500">
-                                            {slide.highlight.split(" ")[1]}
-                                        </span>
+                                    <h1 className="text-4xl sm:text-6xl md:text-8xl font-extrabold leading-tight mt-3 animate-slide-left-strong">
+                                        <span>{slide.highlight}</span>
                                     </h1>
 
-                                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mt-3 animate-slide-left animation-delay-200">
+
+                                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mt-3 animate-slide-right-strong">
                                         {slide.subtitle}
                                     </h2>
 
-                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mt-8 animate-slide-left animation-delay-400">
+                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mt-8 animate-slide-left">
                                         <button className="bg-yellow-500 text-black font-semibold px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-yellow-600 transition">
                                             Read More
                                             <ArrowRight size={20} className="text-black" />
@@ -134,27 +132,20 @@ export default function BannerSlider() {
                     from { opacity: 0; }
                     to { opacity: 1; }
                 }
-                @keyframes slideLeft {
-                    from { opacity: 0; transform: translateX(-50px); }
+
+                @keyframes slideLeftStrong {
+                    from { opacity: 0; transform: translateX(-120px); }
                     to { opacity: 1; transform: translateX(0); }
                 }
-                @keyframes slideRight {
-                    from { opacity: 0; transform: translateX(50px); }
+
+                @keyframes slideRightStrong {
+                    from { opacity: 0; transform: translateX(120px); }
                     to { opacity: 1; transform: translateX(0); }
                 }
+
                 .animate-fade-in { animation: fadeIn 0.8s ease-out; }
-                .animate-slide-left { animation: slideLeft 0.8s ease-out; }
-                .animate-slide-right { animation: slideRight 0.8s ease-out; }
-                .animation-delay-200 {
-                    animation-delay: 0.2s;
-                    opacity: 0;
-                    animation-fill-mode: forwards;
-                }
-                .animation-delay-400 {
-                    animation-delay: 0.4s;
-                    opacity: 0;
-                    animation-fill-mode: forwards;
-                }
+                .animate-slide-left-strong { animation: slideLeftStrong 1s ease-out; }
+                .animate-slide-right-strong { animation: slideRightStrong 1s ease-out; }
             `}</style>
         </div>
     );
