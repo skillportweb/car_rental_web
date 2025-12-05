@@ -8,7 +8,7 @@ import carImg3 from "../../../public/assets/car/car3.jpg";
 const slides = [
     {
         id: 1,
-        title: "YOUR BES",
+        title: "YOUR BEST",
         highlight: "CAR BOOKING",
         subtitle: "EXPERIENCE",
         image: carImg1,

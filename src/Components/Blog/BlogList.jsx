@@ -43,32 +43,25 @@ export default function BlogList() {
 
   return (
     <div>
-      {/* Header Section with Beige Background */}
-      <section
-        className="py-12 px-6 md:px-20"
-        style={{
-          background: "linear-gradient(to right, #F9E5C4 0%, #FFF7E9 50%, #F9E5C4 100%)"
-        }}
-      >
+      {/* Header Section - refined award-style hero */}
+      <section className="py-16 px-6 md:px-20 bg-gradient-to-r from-yellow-50 via-white to-yellow-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3">
-              Our Blog
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-3 tracking-tight">
+              Insights & Stories
             </h1>
-            <p className="text-gray-700 text-lg">
-              Explore insights, tips, and stories about car rental and travel
-            </p>
+            <p className="text-gray-700 text-lg max-w-2xl mx-auto">Curated articles about travel, vehicle care, and smarter trips — designed for modern travelers.</p>
           </div>
 
           {/* Search Bar */}
-          <div className="relative">
+          <div className="relative max-w-3xl mx-auto mt-6">
             <Search className="absolute left-4 top-3.5 text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search blogs..."
+              placeholder="Search blogs, authors, or topics..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-lg border-2 border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition"
+              className="w-full pl-12 pr-4 py-3 rounded-xl border-0 shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-400 transition bg-white"
             />
           </div>
         </div>
@@ -141,13 +134,25 @@ export default function BlogList() {
                   Showing <span className="font-bold text-gray-900">{filteredBlogs.length}</span> blog{filteredBlogs.length !== 1 ? 's' : ''}
                 </p>
               </div>
-
               {/* Grid Layout - Responsive */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {filteredBlogs.map(blog => (
-                  <BlogCard key={blog.id} blog={blog} />
-                ))}
+              <div className="transition-opacity duration-350" key={`${selectedCategory}-${searchTerm}-${sortBy}`}>
+                  <div className="grid-wrapper">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                      {filteredBlogs.map((blog, idx) => (
+                        <BlogCard key={blog.id} blog={blog} index={idx} />
+                      ))}
+                    </div>
+                  </div>
               </div>
+              <style>{`
+                @keyframes fadeInUp {
+                  0% { opacity: 0; transform: translateY(10px) scale(0.995); }
+                  100% { opacity: 1; transform: translateY(0) scale(1); }
+                }
+                .animate-fadeInUp {
+                  animation: fadeInUp 420ms cubic-bezier(.2,.9,.2,1) both;
+                }
+              `}</style>
             </>
           ) : (
             // No Results State

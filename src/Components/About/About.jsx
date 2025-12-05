@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { MapPin, Clock, Users, CheckCircle, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 const Stat = ({ value, label }) => (
   <div className="bg-white/60 backdrop-blur-sm rounded-xl p-6 shadow-md text-center">
@@ -21,9 +22,14 @@ const ServiceCard = ({ title, desc, icon }) => (
     </div>
   </div>
 )
+import BookingFormModal from "../../Pages/HeaderPages/BookingFormModal";
 
 export default function About() {
   const [visible, setVisible] = useState(false)
+  const [showBookingModal, setShowBookingModal] = useState(false);
+
+  const handleOpenModal = () => setShowBookingModal(true);
+  const handleCloseModal = () => setShowBookingModal(false);
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 80)
@@ -42,8 +48,14 @@ export default function About() {
                 <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight">Premium Car Rentals for Every Journey</h1>
                 <p className="text-gray-200 mt-4 text-base md:text-lg">Comfortable rides, verified drivers and a fleet you can trust — city driving, long trips, airport transfers and luxury experiences.</p>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <a href="/" className="inline-block px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition w-full sm:w-auto text-center">Book Your Car Now</a>
-                  <a href="/blog" className="inline-block px-6 py-3 bg-white/10 text-white rounded-lg border border-white/20 hover:bg-white/20 transition w-full sm:w-auto text-center">Read Our Stories</a>
+                  <button
+                    type="button"
+                    className="inline-block px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition w-full sm:w-auto text-center"
+                    onClick={handleOpenModal}
+                  >
+                    Book Your Car Now
+                  </button>
+                  <Link to="/blog" className="inline-block px-6 py-3 bg-white/10 text-white rounded-lg border border-white/20 hover:bg-white/20 transition w-full sm:w-auto text-center">Read Our Stories</Link>
                 </div>
               </div>
             </div>
@@ -197,11 +209,20 @@ export default function About() {
             <p className="text-gray-300 mt-2">Book a car in seconds and arrive in style — we’ll take care of the rest.</p>
           </div>
           <div className="flex gap-4">
-            <a href="/" className="px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition">Book Your Car Now</a>
+            <button
+              type="button"
+              className="px-6 py-3 bg-yellow-500 text-gray-900 rounded-lg font-semibold hover:bg-yellow-400 transition"
+              onClick={handleOpenModal}
+            >
+              Book Your Car Now
+            </button>
             <a href="/contact" className="px-6 py-3 border border-white/20 rounded-lg hover:bg-white/5 transition">Contact Sales</a>
           </div>
         </div>
       </section>
+      {showBookingModal && (
+        <BookingFormModal open={showBookingModal} onClose={handleCloseModal} />
+      )}
     </div>
   )
 }

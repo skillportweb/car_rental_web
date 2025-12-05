@@ -14,8 +14,12 @@ function Home() {
   return (
     <>
       <Header />
-      <Banner/>
-      <Services/>
+      <div className="home-fonts text-white">
+        <Banner />
+      </div>
+      <div className="text-gray-900">
+        <Services />
+      </div>
       <Footer />
     </>
   )

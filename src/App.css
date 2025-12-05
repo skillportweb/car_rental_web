@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+/* Home page font styling */
+.home-fonts {
+	font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Ensure headings inside home hero inherit the section color (useful when using text-white) */
+.home-fonts h1, .home-fonts h2, .home-fonts h3 {
+	color: inherit !important;
+}
+
+/* Slight letterspacing for hero headings */
+.home-fonts h1, .home-fonts h2 {
+	letter-spacing: -0.5px;
+}
